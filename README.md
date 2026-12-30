@@ -28,7 +28,7 @@ To upgrade a local copy, move the previous `doop` folder outside the local plugi
 
 ## Try a design
 
-Start in a disposable canvas. Verify the destination in Doop first, especially if you need a private canvas. A workspace policy can redirect new canvases. Type `/doop` to find `/doop-design` and `/doop-implement`. Once the agent returns the link, open it to see the live design. Cursor can inspect a screenshot even if your chat doesn't display the image.
+Start in a disposable canvas. Verify the destination in Doop first, especially if you need a private canvas. A workspace policy can redirect new canvases. If the workspace or folder is missing from the response, open the canvas link and verify the destination before continuing. You can decline requests to list unrelated canvases. Type `/doop` to find `/doop-design` and `/doop-implement`. Once the agent returns the link, open it to see the live design. Cursor can inspect a screenshot even if your chat doesn't display the image.
 
 > Create a new Doop canvas called Coffee Demo. Design a 1120 × 620 coffee subscription hero with a cream background and an orange accent. Check the result and link to the frame.
 
@@ -54,6 +54,8 @@ Review [Doop's privacy policy](https://doop.design/privacy), [terms](https://doo
 **Connect AI → Cursor → Add to Cursor** in Doop adds the MCP server alone. Use that option on your own instance for [self-hosted Doop](https://doop.design/docs/self-hosting). Keep this Cloud plugin disabled there. The separate editor extension can open a canvas tab. Avoid adding a second agent connection through it.
 
 ## Disconnect or troubleshoot
+
+If you cancel Doop sign-in and Grok Build stays on **Waiting for callback**, run **Developer: Reload Window** and sign in again. After revocation, an **Unauthorized** error can persist. Open **Customize → Plugins → Doop → Configure doop**, use **More actions → Sign Out** on the local connection, then **Sign In**.
 
 If tools are missing, verify that local plugins are allowed, one Doop provider is enabled and the right account has access. Reconnect in Cursor if required. Never paste a token into chat. See the [connection guide](https://doop.design/docs/get-started).
 
