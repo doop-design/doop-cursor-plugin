@@ -2,6 +2,8 @@
 
 Create a screen with your team on [Doop](https://doop.design), review the rendered design, then ask Cursor to implement a frame in your project. The plugin connects to Doop Cloud. It needs a Doop account and a Cursor agent. The plugin is free and works with [Doop's free plan](https://doop.design/pricing). Your Cursor usage limits still apply.
 
+**Before connecting**, review [what gets access](#what-gets-access). Every frame has its own image URL. Anyone with that URL can see the latest design without signing in.
+
 ## Try it locally
 
 Use a clean copy of the [official plugin repository](https://github.com/doop-design/doop-cursor-plugin) for Cursor desktop or Grok Build. This plugin is not yet listed on the Marketplace.
@@ -48,14 +50,16 @@ Start in a disposable canvas. Verify the destination in Doop first, especially i
 
 > Implement that Doop frame on my local homepage using our existing components. Check desktop and mobile in a browser. Leave Doop unchanged.
 
-For a different design, paste a frame link copied from Doop, such as `https://doop.design/c/<canvasId>?frame=<frameId>`. For a link to a specific layer, copy its parent frame link first. A live link follows future edits. Opening it requires the appropriate access.
+For a different design, paste a frame link copied from Doop, such as `https://doop.design/c/<canvasId>?frame=<frameId>`. For a link to a specific layer, copy its parent frame link first. The link follows future edits. Canvas permissions still apply, but anyone with the frame ID in the link can view the frame image without signing in. Share the link only with people you trust.
 
 ## What gets access
 
 - **doop-design** guides the agent through creating and editing designs in Doop. Changes are live. Even a status update may claim pending feedback. Avoid writes if feedback must stay unassigned. Edits can reset a frame's approval.
 - **doop-implement** guides previews and inspection. When you explicitly request an implementation, it directs the agent to change local code and leave the design alone.
 - These skills guide the agent. Your Doop account determines actual access. An editor connection can still write. Use a viewer role on the source canvas when edits must be denied. Reads may show your presence. A live preview may already appear before a changed status is detected. For strict sign-off, verify the frame directly before using it.
-- Doop receives tool arguments, including identifiers and design content. Cursor and the selected model can receive tool results such as frame markup and screenshots. Some image and upload URLs are accessible to anyone with the link. Keep secrets and private source out of designs and prompts.
+- Doop receives tool arguments, including identifiers and design content. Cursor and the selected model can receive tool results such as frame markup and screenshots. Keep secrets and private source out of designs and prompts.
+- **Frame images.** Canvas sharing settings control who can open the canvas. Anyone with the frame's image URL can see the design, even on a private canvas. Once the frame is deleted, Doop no longer returns the image at that URL. Cached or saved copies may remain, and temporary image links issued earlier may still work until they expire.
+- **Uploaded and generated images.** Anyone with a direct link to one of these images can view it. These links may still work after you delete the frame or canvas. Other uploaded assets, such as stylesheets, can also have public links.
 
 Review [Doop's privacy policy](https://doop.design/privacy), [terms](https://doop.design/terms) and [security guidance](SECURITY.md) before connecting.
 
