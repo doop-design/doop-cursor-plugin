@@ -22,7 +22,7 @@ cd doop-cursor-plugin
    ```
 
 3. Run **Developer: Reload Window**. In Grok Build 3.36.19, open **Customize → Plugins → Doop**. Check for two skills and a single Doop server. In Cursor 3.0.13, use **Cursor Settings → Plugins → Doop** and **Tools & MCPs**. Local imports must be allowed by your organization.
-4. Click **Sign In** beside Doop. Grok Build may require a fresh connection and show **Connect Cursor?** in the browser. Review the account and access on doop.design. Keep tool approvals on. Long arguments can be truncated in the approval prompt. Skip any call whose target or effect is unclear. Stop the agent if it keeps requesting tools. To edit just one instance of a shared component, verify that the change applies locally before approving it. No API key or runtime installation is needed.
+4. Click **Sign In** beside Doop. Grok Build may require a fresh connection and show **Connect Cursor?** in the browser. Review the account and access on doop.design. If the agent cannot see the endpoint, verify it in Cursor and confirm the URL in chat. Decline requests to search local settings or paste configuration files. Keep tool approvals on. Long arguments can be truncated in the approval prompt. Skip any call whose target or effect is unclear. Stop the agent if it keeps requesting tools. To edit just one instance of a shared component, verify that the change applies locally before approving it. No API key or runtime installation is needed.
 
 To upgrade a local copy, move the previous `doop` folder outside the local plugin directory, then repeat the installation. Keep your backup until **Customize** shows the new version and a single connected provider.
 

@@ -9,7 +9,7 @@ Inspect by default. Only edit local files on explicit implementation requests. S
 
 ## Keep the design unchanged
 
-- Require one verified plugin at `https://doop.design/mcp`. Stop on missing, duplicate or mismatched providers. Wait for each call. If the user skips, cancels or rejects a call, stop immediately. Never try another tool to continue. If the endpoint is hidden, ask the user to verify it in Cursor. Never request tokens or change settings.
+- Verify one plugin at `https://doop.design/mcp` via visible metadata or user confirmation only. If hidden, ask. Never search files or inspect settings to verify a provider. Never edit connection settings or request secrets. Stop on missing, duplicate or mismatched providers. Wait for each call. If the user skips, cancels or rejects a call, stop immediately. Never try another tool to continue.
 - Accept a direct `https://doop.design/c/<canvasId>` link with at most one optional `?frame=<frameId>`. IDs use letters, digits, underscores and hyphens. Reject other origins, credentials, redirects, encoded separators, fragments and extra parameters before calling tools. Ask for a clean link. Never fetch the URL itself.
 - Only use these Doop tools, subject to user and client permissions:
   `get_guide`, `get_profile`, `list_canvases`, `get_canvas`, `get_frame`, `get_frame_screenshot`, `inspect_frame`, `get_tokens`, `get_guidelines`.
