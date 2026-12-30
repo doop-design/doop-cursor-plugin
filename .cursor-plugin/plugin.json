@@ -1,0 +1,23 @@
+{
+  "name": "doop",
+  "displayName": "Doop",
+  "version": "0.2.3",
+  "description": "Create and refine screens on a shared Doop canvas, preview a frame, or build it with the components in your project.",
+  "author": {
+    "name": "Doop"
+  },
+  "homepage": "https://doop.design",
+  "repository": "https://github.com/doop-design/doop-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "canvas",
+    "ui",
+    "prototyping",
+    "design-to-code",
+    "mcp"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/"
+}
