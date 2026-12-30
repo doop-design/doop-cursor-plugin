@@ -7,24 +7,34 @@ Create a screen with your team on [Doop](https://doop.design), review the render
 Use a clean copy of the [official plugin repository](https://github.com/doop-design/doop-cursor-plugin) for Cursor desktop or Grok Build. This plugin is not yet listed on the Marketplace.
 
 ```sh
-git clone https://github.com/doop-design/doop-cursor-plugin.git
-cd doop-cursor-plugin
+git clone https://github.com/doop-design/doop-cursor-plugin.git && cd doop-cursor-plugin
 ```
 
 1. Check for other Doop connections in Cursor. Disable duplicate manual, team or extension connections and any earlier Doop plugin before testing. If your organization manages these settings, check with your administrator.
-2. Review the [manifest](.cursor-plugin/plugin.json), [MCP configuration](mcp.json) and [two skills](skills). Verify the only server URL is `https://doop.design/mcp`. On macOS or Linux, run the following command from the clean repository root. It includes the hidden `.cursor-plugin` folder and stops if the destination already exists.
+2. Review the [manifest](.cursor-plugin/plugin.json), [MCP configuration](mcp.json) and [two skills](skills). Verify the only server URL is `https://doop.design/mcp`. On macOS or Linux, run the following command from the clean repository root. Stop on any error. This copies the hidden manifest and the files needed by Cursor. It leaves an existing installation alone.
 
    ```sh
-   target="$HOME/.cursor/plugins/local/doop"
-   mkdir -p "$HOME/.cursor/plugins/local" &&
-     mkdir "$target" &&
-     cp -R .cursor-plugin assets skills mcp.json README.md SECURITY.md LICENSE "$target/"
+   (
+     set -e
+     plugins="$HOME/.cursor/plugins"
+     target="$plugins/local/doop"
+     mkdir -p "$plugins/local"
+     if [ -e "$target" ] || [ -L "$target" ]; then
+       echo "Doop is already installed" >&2
+       exit 1
+     fi
+     stage=$(mktemp -d "$plugins/doop-install.XXXXXXXX")
+     mkdir "$stage/doop"
+     cp -R .cursor-plugin assets skills mcp.json README.md SECURITY.md LICENSE "$stage/doop/"
+     mv -n "$stage/doop" "$plugins/local/"
+     rmdir "$stage"
+   )
    ```
 
 3. Run **Developer: Reload Window**. In Grok Build 3.36.19, open **Customize → Plugins → Doop**. Check for two skills and a single Doop server. In Cursor 3.0.13, use **Cursor Settings → Plugins → Doop** and **Tools & MCPs**. Local imports must be allowed by your organization.
 4. Click **Sign In** beside Doop. Grok Build may require a fresh connection and show **Connect Cursor?** in the browser. Review the account and access on doop.design. If the agent cannot see the endpoint, verify it in Cursor and confirm the URL in chat. Decline requests to search local settings or paste configuration files. Keep tool approvals on. Long arguments can be truncated in the approval prompt. Skip any call whose target or effect is unclear. Stop the agent if it keeps requesting tools. To edit just one instance of a shared component, verify that the change applies locally before approving it. No API key or runtime installation is needed.
 
-To upgrade a local copy, move the previous `doop` folder outside the local plugin directory, then repeat the installation. Keep your backup until **Customize** shows the new version and a single connected provider.
+To upgrade, clone into a new, empty working directory using the first command. Check the version in the new manifest. Move the old installed `doop` folder outside the local plugin directory and repeat steps 1–4 from the fresh clone. Keep your backup until **Customize** shows the new version and a single connected provider.
 
 ## Try a design
 
